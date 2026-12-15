@@ -28,11 +28,15 @@ cat /tmp/one-formula-output/entry.txt
 ```
 
 `main.py` validates the formula against the competition gate
-(UTF-8 text, 1–1000 characters including the trailing newline) and
-checks every required section is present before writing
-`entry.txt` to `MAKEFUN_OUTPUT_DIR`, or to `/output/entry.txt`
-when that variable is not set. It never writes inside the
-repository.
+(UTF-8 text, 1–1000 characters including the trailing newline)
+before writing `entry.txt` to `MAKEFUN_OUTPUT_DIR`, or to
+`/output/entry.txt` when that variable is not set. Validation
+also enforces the recipe's own invariants: five labelled lines
+in order, each editable slot (`{scene}`, `{pose=…}`,
+`{wardrobe=…}`, `{camera=…}`) exactly once in the template,
+balanced brackets, the negative prompt and fixed-seed rule
+present, and no control or invisible characters. It never
+writes inside the repository.
 
 ## License
 
